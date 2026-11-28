@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Ruhamaya ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #17121d;
+  color: #fff0f5;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 22px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.page.active {
+  display: flex;
+  animation: fade 1s ease;
+}
+
+h1 {
+  color: #f2b9d0;
+  font-size: 28px;
+}
+
+p {
+  line-height: 1.9;
+  color: #ddcbd9;
+}
+
+button {
+  border: none;
+  padding: 14px 23px;
+  border-radius: 30px;
+  background: #edb5ce;
+  color: #38202d;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 8px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.ghost {
+  background: #33283c;
+  color: white;
+}
+
+.heart {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.choices {
+  width: 100%;
+  max-width: 330px;
+  position: relative;
+  min-height: 150px;
+  margin-top: 20px;
+}
+
+.choice {
+  position: absolute;
+  width: 100%;
+  left: 0;
+}
+
+#wrong {
+  top: 0;
+}
+
+#right {
+  top: 75px;
+}
+
+.letter {
+  max-width: 480px;
+  text-align: left;
+  white-space: pre-line;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN 1 -->
+<section id="page1" class="page active">
+  <div class="heart">♡</div>
+  <h1>Memej, gwa mau nanya...</h1>
+  <p>Lu masih marah sama gwa, ya? :(</p>
+
+  <div class="choices">
+    <button id="wrong" class="choice ghost">
+      Iya, masih marah! 😠
+    </button>
+
+    <button id="right" class="choice">
+      Enggak kok ❤️
+    </button>
+  </div>
+</section>
+
+<!-- HALAMAN 2 -->
+<section id="page2" class="page">
+  <div class="heart">😭</div>
+  <h1>LOH???</h1>
+  <p>
+    Padahal gwa udah nyiapin pembelaan
+    sebanyak 37 halaman, lengkap dengan
+    saksi dan barang bukti.
+
+    Tapi kalau lu udah ga marah,
+    pengacara gwa nganggur dong...
+  </p>
+  <button onclick="showPage(3)">
+    Yaudah, lanjut baca →
+  </button>
+</section>
+
+<!-- HALAMAN 3 -->
+<section id="page3" class="page">
+  <div class="heart">💌</div>
+  <h1>Memej, boleh gwa cerita?</h1>
+  <p>
+    Ada sesuatu yang dari tadi
+    pengen gwa sampaikan ke lu.
+  </p>
+  <button onclick="showPage(4)">
+    Buka suratnya ❤️
+  </button>
+</section>
+
+<!-- HALAMAN 4 -->
+<section id="page4" class="page">
+  <div class="heart">♡</div>
+  <h1>Untuk Ruhamaya</h1>
+
+  <div class="letter">
+Memej...
+
+Gwa tau sekarang lu lagi sedih gara-gara
+kesalahan gwa, dan jujur gwa ngerasa
+bersalah udah bikin orang yang gwa sayang
+harus ngerasain hal kayak gini.
+
+Maaf ya, memej. Lu ga seharusnya
+ngerasa sedih karena orang yang
+seharusnya bisa bikin lu bahagia malah
+menjadi alasan lu kecewa.
+
+Gwa ga mau membenarkan kesalahan gwa,
+apalagi menganggap perasaan lu berlebihan.
+
+Gwa tau kata maaf ga selalu cukup
+buat memperbaiki semuanya. Makanya
+gwa ga mau cuma berhenti di kata maaf.
+
+Gwa mau belajar dari kesalahan gwa,
+memperbaiki apa yang perlu diperbaiki,
+dan lebih menjaga perasaan lu ke depannya.
+
+Lu ga harus langsung ceria, ga harus
+pura-pura baik-baik aja, dan ga harus
+buru-buru maafin gwa.
+
+Gwa sayang lu, memej.
+
+Gwa cuma mau membuktikan lewat tindakan
+bahwa gwa bisa menjadi lebih baik.
+  </div>
+
+  <button onclick="showPage(5)">
+    Pesan terakhir →
+  </button>
+</section>
+
+<!-- HALAMAN 5 -->
+<section id="page5" class="page">
+  <div class="heart">❤️</div>
+  <h1>Terima kasih, memej.</h1>
+  <p>
+    Lu berharga, perasaan lu penting,
+    dan gwa ga mau melupakan itu.
+
+    Gwa mungkin belum sempurna,
+    tapi gwa mau terus belajar
+    menjadi lebih baik.
+  </p>
+  <h2 style="color:#f2b9d0">
+    I love you, Ruhamaya.
+  </h2>
+  <p>— Dari gwa, Haykal.</p>
+</section>
+
+<script>
+let attempts = 0;
+
+const wrong = document.getElementById("wrong");
+const right = document.getElementById("right");
+
+function showPage(number) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page" + number)
+    .classList.add("active");
+
+  window.scrollTo(0, 0);
+}
+
+wrong.addEventListener("click", () => {
+  attempts++;
+
+  const messages = [
+    "Hah, yakin? 🥺",
+    "Coba yang sebelah deh...",
+    "Jangan yang itu dong 😭",
+    "Memej, jari lu salah arah?",
+    "Yaudah, gwa mengaku bersalah 😔"
+  ];
+
+  wrong.textContent =
+    messages[Math.min(attempts - 1, 4)];
+
+  if (attempts >= 5) {
+    wrong.style.display = "none";
+    return;
+  }
+
+  const area = document.querySelector(".choices");
+  const maxX = area.clientWidth - wrong.offsetWidth;
+  const maxY = area.clientHeight - wrong.offsetHeight;
+
+  wrong.style.left = Math.max(0, Math.random() * maxX) + "px";
+  wrong.style.top = Math.max(0, Math.random() * maxY) + "px";
+});
+
+right.addEventListener("click", () => {
+  showPage(2);
+});
+</script>
+
+</body>
+</html>
+
